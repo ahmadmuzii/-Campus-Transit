@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student map | Campus Transit</title>
+    <link rel="icon" href="bus.svg">
+    <link rel="stylesheet" href="vendor/leaflet.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/student.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/arrivals.css">
+    <script src="vendor/socket.io.min.js"></script>
+    <script src="vendor/leaflet.js"></script>
+    <script type="module" src="js/student.js"></script>
+</head>
+<body>
+    <header></header>
+    <main class="wrap">
+        <section class="hero row">
+            <h1>GO PLACES <i>without the wait.</i></h1>
+            <img src="campus.svg" alt="">
+        </section>
+        <div id="alert" role="status"></div>
+        <section class="tracker">
+            <div class="card mapbox">
+                <div id="map" aria-label="Lahore bus routes to COMSATS"></div>
+                <button id="reset">Fit map</button>
+                <div id="legend"></div>
+            </div>
+            <div class="card panel">
+                <h2>Next arrivals</h2>
+                <label for="filter">Lahore routes</label>
+                <select id="filter"></select>
+                <label for="stop">Your stop</label>
+                <select id="stop"></select>
+                <div id="arrivals">Checking buses…</div>
+                <small id="hint">Tap a bell for an alert two stops away.</small>
+            </div>
+        </section>
+        <section id="buses">
+            <div class="row"><h2>Available buses</h2><small id="count"></small></div>
+            <div class="cards" id="cards"></div>
+            <button id="more" hidden aria-controls="cards" aria-expanded="false">Show all buses</button>
+        </section>
+    </main>
+    <footer></footer>
+</body>
+</html>

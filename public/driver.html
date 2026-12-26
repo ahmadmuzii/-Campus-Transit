@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Driver controls | Campus Transit</title>
+    <link rel="icon" href="bus.svg">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/staff.css">
+    <script src="vendor/socket.io.min.js"></script>
+    <script type="module" src="js/driver.js"></script>
+</head>
+<body>
+    <header></header>
+    <main class="wrap">
+        <div class="intro row">
+            <div><h1>Driver controls</h1><p>Choose your bus to manage a trip.</p></div>
+            <label>Driver or admin code<input type="password" id="code" placeholder="Required for changes" autocomplete="off"></label>
+        </div>
+        <div id="message" role="status"></div>
+        <div class="split">
+            <section class="card stack">
+                <label>Bus<select id="bus"></select></label>
+                <div class="row"><h2 id="routeTitle">Current trip</h2><span id="source" class="badge"></span></div>
+                <form id="startForm" hidden class="stack">
+                    <label>Route<select id="route"></select></label>
+                    <label>Minutes behind schedule at departure
+                        <input type="number" id="delay" min="0" max="180" value="0" required>
+                    </label>
+                    <button class="primary">Start trip</button>
+                </form>
+                <div class="stack" id="controls" hidden>
+                    <p id="started"></p>
+                    <h3>Crowd level</h3>
+                    <div id="levels"><button>Low</button><button>Medium</button><button>High</button></div>
+                    <button id="hold">Pause for traffic</button>
+                    <h3>Location</h3>
+                    <p>Only share a bus location you have permission to publish. Anyone with the map link can see it.</p>
+                    <button id="gps">Share phone GPS</button>
+                    <div id="gpsStatus" role="status"></div>
+                    <button id="end">End trip</button>
+                </div>
+            </section>
+            <section class="card stack">
+                <h2>Upcoming stops</h2>
+                <p id="towards"></p>
+                <div id="upcoming"></div>
+                <details>
+                    <summary>Full route from first stop</summary>
+                    <ol id="itinerary"></ol>
+                </details>
+                <small>Times are estimates based on the route timetable.</small>
+            </section>
+        </div>
+    </main>
+    <footer></footer>
+</body>
+</html>

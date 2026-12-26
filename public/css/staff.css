@@ -1,0 +1,145 @@
+.intro {
+    padding: 36px 0 28px;
+}
+
+.intro label {
+    width: min(100%, 240px);
+}
+
+.intro p {
+    margin-top: 8px;
+}
+
+#message:not(:empty) {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+#message:not(.error) {
+    background: #e4eddf;
+    color: var(--green);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stack {
+    display: grid;
+    gap: 17px;
+    align-content: start;
+}
+
+.stack > * {
+    min-width: 0;
+}
+
+main > section + section, main > section + .split, main > .split + section {
+    margin-top: 18px;
+}
+
+/* Driver controls */
+#levels {
+    display: flex;
+    gap: 8px;
+}
+
+#levels button {
+    flex: 1;
+    padding-inline: 6px;
+}
+
+#levels [aria-pressed="true"] {
+    background: var(--green);
+    color: white;
+}
+
+#end {
+    color: #983d26;
+    border-color: #e4cfc7;
+}
+
+.trip {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.trip + .trip {
+    border-top: 1px solid var(--line);
+}
+
+#gpsStatus {
+    color: var(--green);
+}
+
+/* Route editor */
+#legs {
+    display: grid;
+    gap: 10px;
+}
+
+.leg, .routeName {
+    display: grid;
+    grid-template-columns: 1fr 76px;
+    gap: 10px;
+}
+
+.leg {
+    grid-template-columns: minmax(0, 1fr) 72px 38px;
+    align-items: end;
+}
+
+.leg button, input[type="color"] {
+    height: 42px;
+    padding: 5px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+details p {
+    margin-top: 10px;
+}
+
+@media (max-width: 800px) {
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .intro {
+        flex-direction: column;
+        align-items: start;
+        padding: 24px 0;
+    }
+
+    .intro label {
+        width: 100%;
+    }
+}
+
+#itinerary {
+    line-height: 1.8;
+    padding-left: 25px;
+}
+
+#towards {
+    font-weight: bold;
+    color: var(--green);
+}
+
+.trip b {
+    white-space: nowrap;
+}
+
+.leg label[hidden] + button {
+    grid-column: 3;
+}

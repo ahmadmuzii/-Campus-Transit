@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545 166" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <g id="tree" stroke="#71836b" stroke-width="1.6"><path fill="#dce4d2" d="M-13 0Q-25-12-15-24Q-15-36-8-43Q0-63 8-43Q15-36 15-24Q25-12 13 0Q0 7-13 0Z"/><path d="M0-32V15m0-27 8-10m-8 15-9-11"/></g>
+  <g id="wheel" stroke="#273c32" stroke-width="2"><circle r="14" fill="#273c32"/><circle r="7" fill="#e8ebdf"/><circle r="2" fill="#536b50"/></g>
+  <g id="window" fill="#dfeae2" stroke="#283f35" stroke-width="2"><rect width="28" height="26" rx="3"/><path d="m6 19 11-13m-3 15 8-10" stroke="white"/></g>
+  <g id="arch" stroke="#a3ae98" stroke-width="1.6"><path d="M0 0v-22a5 5 0 0110 0V0m9 0v-22a5 5 0 0110 0V0"/></g>
+ </defs>
+ <circle cx="389" cy="64" r="53" fill="#f5dfac"/>
+ <g stroke="#a3ae98" stroke-width="1.8" fill="#f6f5f0">
+  <path d="M292 142V79h166v63M284 79l28-20h124l30 20z"/>
+  <path d="M349 141V43h48v98M343 43l30-23 30 23zM373 20V5l16 4-16 5"/>
+  <circle cx="373" cy="61" r="11"/><path d="M373 54v7l6 3M349 82h48"/>
+  <use href="#arch" x="309" y="119"/><use href="#arch" x="359" y="119"/><use href="#arch" x="411" y="119"/>
+ </g>
+ <g stroke="#a3ae98" stroke-width="1.6"><path d="M95 49h63m-54 0a11 11 0 0115-10 16 16 0 0130 10M234 29h48m-41 0a12 12 0 0123-5q10-4 12 5M445 41h37"/></g>
+ <use href="#tree" x="110" y="131"/><use href="#tree" transform="translate(456 123) scale(1.45)"/>
+ <use href="#tree" x="489" y="131"/><use href="#tree" transform="translate(77 135) scale(.75)"/>
+ <path stroke="#536b50" stroke-width="2" d="M19 146H520m-476 8h67m263 0h115M88 86h38m-73 11h33m-8 20h49"/>
+ <g stroke="#283f35" stroke-width="2.4">
+  <path d="M167 68v-6h48v6m57 0v-6h27v6" fill="#c3d0bb"/>
+  <path fill="#678862" d="M140 127V78q0-10 11-10h177q12 0 15 13l7 26v22q0 5-6 5H146q-6 0-6-7z"/>
+  <path fill="#f9f6e9" d="M140 106h210v12H140z"/>
+  <path fill="#dfeae2" d="M313 77h26l9 29h-35zM277 77h28v56h-28z"/>
+  <path d="M291 77v55m-14-25h28m37-22h13v10m-7 32h6v5h-6"/>
+  <path fill="#ffcf72" d="M340 114h10v8h-10zm-200 0h6v8h-6z"/>
+ </g>
+ <use href="#window" x="149" y="77"/><use href="#window" x="181" y="77"/>
+ <use href="#window" x="213" y="77"/><use href="#window" x="245" y="77"/>
+ <use href="#wheel" x="177" y="132"/><use href="#wheel" x="322" y="132"/>
+ <path d="M218 124h33m-18 5h18" stroke="#314936" stroke-width="2"/>
+</svg>

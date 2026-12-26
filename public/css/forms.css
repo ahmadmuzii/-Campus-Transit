@@ -1,0 +1,67 @@
+button, input, select {
+    padding: 11px 13px;
+    border: 1px solid #cecec6;
+    border-radius: 7px;
+    background: white;
+    color: inherit;
+    font: inherit;
+}
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+label, button {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+label {
+    display: grid;
+    gap: 8px;
+}
+
+button:hover {
+    background: #eeefe9;
+}
+
+button.primary {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+button.primary:hover {
+    background: #354c33;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 3px solid #4975a1;
+    outline-offset: 2px;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eeefe9;
+    color: #485445;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.error {
+    color: #9b3927;
+    background: #fbebe5;
+}

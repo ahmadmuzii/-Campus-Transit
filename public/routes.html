@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Routes and stops | Campus Transit</title>
+    <link rel="icon" href="bus.svg">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/staff.css">
+    <script src="vendor/socket.io.min.js"></script>
+    <script type="module" src="js/routes.js"></script>
+</head>
+<body>
+    <header></header>
+    <main class="wrap">
+        <div class="intro row">
+            <div><h1>Routes and stops</h1><p>Set the stop order and travel time for each route.</p></div>
+            <label>Admin code<input type="password" id="code" placeholder="Required for changes" autocomplete="off"></label>
+        </div>
+        <div id="message" role="status"></div>
+        <div class="split">
+            <section class="card stack">
+                <h2>Route timetable</h2>
+                <label>Route<select id="route"></select></label>
+                <form id="routeForm" class="stack">
+                    <div class="routeName">
+                        <label>Name<input id="routeName" maxlength="40" required></label>
+                        <label>Color<input id="color" type="color"></label>
+                    </div>
+                    <p>Enter minutes from each stop to the next. The bus reverses at the final stop.</p>
+                    <div id="legs"></div>
+                    <div class="row"><button id="addLeg" type="button">+ Add stop to route</button><b id="duration"></b></div>
+                    <button class="primary">Save route</button>
+                </form>
+            </section>
+            <section class="card stack">
+                <h2>Stop details</h2>
+                <label>Stop<select id="stop"></select></label>
+                <form id="stopForm" class="stack">
+                    <label>Name<input id="stopName" maxlength="40" required></label>
+                    <label>Latitude<input id="lat" type="number" step="any" min="-90" max="90" required></label>
+                    <label>Longitude<input id="lng" type="number" step="any" min="-180" max="180" required></label>
+                    <button class="primary">Save stop</button>
+                </form>
+                <p>Changing a shared stop updates every route that uses it.</p>
+                <details><summary>How to put a new route in service</summary>
+                    <p>Save any new stops here first. Select “New route”, add the stops in order and save the route.
+                    In Driver, end a trip and select your new route before starting the next trip.</p>
+                </details>
+            </section>
+        </div>
+    </main>
+    <footer></footer>
+</body>
+</html>

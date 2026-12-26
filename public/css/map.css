@@ -1,0 +1,121 @@
+.mapbox {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#map {
+    flex: 1;
+    min-height: 480px;
+    background-color: #e8ebde;
+    background-image:
+        linear-gradient(#d9dfce 1px, transparent 1px),
+        linear-gradient(90deg, #d9dfce 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.leaflet-tile-pane {
+    filter: saturate(0.58);
+}
+
+.leaflet-tooltip-pane {
+    z-index: 610;
+}
+
+.leaflet-tooltip.stop {
+    padding: 4px 6px;
+    border: 0;
+    background: #fffffff2;
+    color: #283326;
+    font: bold 12px Arial;
+    box-shadow: 0 1px 3px #0002;
+}
+
+.stop::before {
+    display: none;
+}
+
+.stop.selected {
+    background: var(--ink);
+    color: white;
+}
+
+.bus-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    font: bold 13px Arial;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px #0004;
+}
+
+#map .bus-marker img {
+    width: 15px !important;
+    height: 16px !important;
+    filter: brightness(0) invert();
+}
+
+#reset {
+    position: absolute;
+    z-index: 500;
+    top: 12px;
+    right: 12px;
+    padding: 9px 13px;
+}
+
+#legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    padding: 16px;
+    font-size: 14px;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+@media (max-width: 800px) {
+    #map {
+        min-height: 385px;
+    }
+
+    #legend {
+        padding: 12px;
+        gap: 8px 12px;
+        font-size: 13px;
+    }
+
+    .leaflet-tooltip.stop {
+        padding: 3px;
+        font-size: 10px;
+    }
+}
+
+.bus-marker span {
+    display: none;
+}
+
+.close .bus-marker {
+    width: 58px;
+    margin-left: -17px;
+}
+
+.close .bus-marker span {
+    display: inline;
+}
+
+@media (max-width: 600px) {
+    .landmark {
+        max-width: 85px;
+        white-space: normal;
+    }
+}

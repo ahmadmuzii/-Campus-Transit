@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Campus Transit</title>
+    <link rel="icon" href="bus.svg">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/staff.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="vendor/socket.io.min.js"></script>
+    <script src="vendor/chart.umd.min.js"></script>
+    <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+    <header></header>
+    <main class="wrap">
+        <div class="intro row">
+            <div><h1>Dashboard</h1><p>Live fleet status and completed trips.</p></div>
+            <label>Admin code<input type="password" id="code" placeholder="Required for changes" autocomplete="off"></label>
+        </div>
+        <div id="message" role="status"></div>
+        <section class="cards stats">
+            <div class="card"><span>In service</span><b id="active">–</b></div>
+            <div class="card"><span>Delayed</span><b class="late" id="late">–</b></div>
+            <div class="card"><span>Trips today</span><b id="total">–</b></div>
+        </section>
+        <section class="card stack">
+            <div class="row"><h2>Live buses</h2><small id="clock"></small></div>
+            <div class="tablebox">
+                <table>
+                    <thead><tr><th>Bus</th><th>Route</th><th>Next stop</th><th>ETA</th>
+                        <th>Source</th><th>Schedule</th><th>Crowd</th></tr></thead>
+                    <tbody id="fleet"></tbody>
+                </table>
+            </div>
+            <div id="delays" aria-live="polite"></div>
+        </section>
+        <div class="split">
+            <section class="card stack">
+                <div class="row"><h2>Trips per hour</h2>
+                    <label><select id="range" aria-label="Time range">
+                        <option value="6">Last 6 hours</option><option value="12">Last 12 hours</option>
+                        <option value="24">Last 24 hours</option>
+                    </select></label>
+                </div>
+                <div class="chart"><canvas id="hours" aria-label="Completed trips by hour"></canvas></div>
+                <small>Completed trips by end time, including the current hour (PKT).</small>
+            </section>
+            <section class="card stack">
+                <h2>Crowd levels</h2>
+                <div class="chart"><canvas id="crowds" aria-label="Buses by crowd level"></canvas></div>
+                <small>Number of buses in service at each crowd level.</small>
+            </section>
+        </div>
+        <section class="card stack">
+            <h2>Trip history</h2>
+            <div class="tablebox" id="history"></div>
+        </section>
+    </main>
+    <footer></footer>
+</body>
+</html>

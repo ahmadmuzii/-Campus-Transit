@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/api/state", "destination": "/api/transit?resource=state" },
+    { "source": "/api/buses", "destination": "/api/transit?resource=buses" },
+    { "source": "/api/routes", "destination": "/api/transit?resource=routes" },
+    { "source": "/api/stops", "destination": "/api/transit?resource=stops" }
+  ]
+}
